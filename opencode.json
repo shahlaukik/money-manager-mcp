@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "money-manager-dev": {
+        "type": "local",
+        "command": ["node", "dist/index.js"],
+        "cwd": "."
+      }
+    }
+  }
+}
