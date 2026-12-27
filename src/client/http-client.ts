@@ -481,7 +481,10 @@ export class HttpClient {
         params.append(key, toFormValue(value));
       }
     }
-    return params.toString();
+    // URLSearchParams serializes spaces as `+`, but the iOS PC Manager decodes
+    // percent escapes only and stores `+` literally. Literal `+` in values is
+    // already `%2B`, so replacing `+` with `%20` changes only spaces.
+    return params.toString().replace(/\+/g, "%20");
   }
 
   /** Strips undefined values from a params object. */
